@@ -31,6 +31,11 @@ const {
 const site = Astro.site ?? new URL(configuredSite);
 const siteUrl = site.href.replace(/\/$/, "");
 
+// Search Console verification for a *.vercel.app domain, where there are no DNS
+// records to add. Set PUBLIC_GOOGLE_SITE_VERIFICATION to the content token from
+// Search Console's "HTML tag" method. Empty means no meta tag is rendered.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 // Astro writes /about as a directory, and the sitemap lists /about/, so the
 // canonical follows the same shape.
 const path =
@@ -114,6 +119,7 @@ const graph = [
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Zaky Mubarok" />
+{googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 <meta name="theme-color" content="#ffffff" />
 <meta name="color-scheme" content="light" />
 <meta
