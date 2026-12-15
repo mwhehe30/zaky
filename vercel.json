@@ -2,11 +2,6 @@
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "redirects": [
         {
-            "source": "/sitemap.xml",
-            "destination": "/sitemap-index.xml",
-            "permanent": true
-        },
-        {
             "source": "/works",
             "destination": "/website/",
             "permanent": true
