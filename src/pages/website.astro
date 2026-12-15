@@ -1,0 +1,368 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Head from "../components/Head.astro";
+import Contact from "../components/Contact.astro";
+import ProjectLinks from "../components/ProjectLinks.astro";
+import { siteUrl } from "../site";
+// Website project covers — src/assets/websites/
+import gapsFinal from "../assets/websites/gaps.png";
+import quran from "../assets/websites/quran.png";
+import animao from "../assets/websites/animao.png";
+import riloka from "../assets/websites/riloka.png";
+import bsa from "../assets/websites/bsa.png";
+import movie from "../assets/websites/movie.png";
+
+const email = "zaky.mubarok4529@gmail.com";
+const websiteSubject = encodeURIComponent("Website project");
+
+type Media = {
+    src: ImageMetadata;
+    alt: string;
+};
+
+type Project = {
+    title: string;
+    year: number;
+    result: string;
+    stack?: string;
+    url?: string;
+    repo?: string;
+    cover: Media;
+    featured?: boolean;
+};
+
+// Covers are 16:9 posters, so no extra browser frame is needed.
+const websites: Project[] = [
+    {
+        title: "Buweuk Sipit Academy",
+        year: 2026,
+        cover: {
+            src: bsa,
+            alt: "Laptop on a wooden desk showing the Buweuk Sipit Academy admin login screen",
+        },
+        result: "An online exam platform for schools: admins build exams and import questions from Excel or Word, students take timed multiple-choice and personality tests, and results come out as printable reports and grade exports.",
+        url: "https://cbt.getvisitrack.tech",
+        stack: "Laravel, Inertia, Vue 3, Tailwind, MySQL",
+        featured: true,
+    },
+    {
+        title: "GapS",
+        year: 2025,
+        cover: {
+            src: gapsFinal,
+            alt: "Laptop in a grey studio showing the GapS landing page with a skill gap dashboard",
+        },
+        result: "Skill gap analysis tool for career development. It compares a candidate's current skillset against live job requirements, then maps out a step-by-step study path with curated free resources.",
+        url: "https://gap-s.vercel.app/",
+        featured: true,
+    },
+    {
+        title: "Nur Quran",
+        year: 2025,
+        cover: {
+            src: quran,
+            alt: "Phone showing the Nur Quran home screen on a cream and green background",
+        },
+        result: "A daily Quran companion with all 114 surahs, Indonesian translation, murotal audio, prayer times, daily duas, and saved verses.",
+        stack: "Next.js, Tailwind, Zustand",
+        url: "https://alquran-mfd.vercel.app",
+        repo: "https://github.com/mwhehe30/alquran-mfd",
+    },
+    {
+        title: "Riloka",
+        year: 2025,
+        cover: {
+            src: riloka,
+            alt: "Browser mockup of the Riloka home page on a beige and green background",
+        },
+        result: "A directory for local UMKM, with search, business detail pages, and a map view so people can find and support nearby shops.",
+        stack: "Next.js, Tailwind, Leaflet",
+        url: "https://rilokaa.vercel.app",
+        repo: "https://github.com/mwhehe30/Riloka",
+    },
+    {
+        title: "Animao",
+        year: 2025,
+        cover: {
+            src: animao,
+            alt: "Laptop on a dark desk showing the Animao seasonal anime page",
+        },
+        result: "An anime discovery app with seasonal and popular lists, search, detail pages, and bookmarks, using anime data from MyAnimeList.",
+        stack: "Next.js, Tailwind, SWR",
+        url: "https://animao.vercel.app",
+        repo: "https://github.com/mwhehe30/animao",
+    },
+    {
+        title: "MoviesWebApp",
+        year: 2025,
+        cover: {
+            src: movie,
+            alt: "Laptop on a cinema-themed desk showing the Movie App catalogue",
+        },
+        result: "A movie discovery platform with searchable movie catalogs, detailed movie information, and rating-focused browsing to help users explore and find movies.",
+        stack: "React, Vite, React Router",
+        url: "https://movies-web-app-beryl.vercel.app/",
+        repo: "https://github.com/mwhehe30/MoviesWebApp",
+    },
+];
+
+const total = String(websites.length).padStart(2, "0");
+
+const services = [
+    {
+        title: "Admin panels",
+        detail: "Screens to add data, import files, and print or export the results.",
+    },
+    {
+        title: "Public sites",
+        detail: "Landing pages, directories, and catalogues that work on phones first.",
+    },
+    {
+        title: "Search and maps",
+        detail: "Filters, search, and map views that stay fast as the data grows.",
+    },
+    {
+        title: "Deploy and handover",
+        detail: "The site runs on a live URL, with the code in a repository you own.",
+    },
+];
+
+const websiteSchema = [
+    {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: `${siteUrl}/`,
+            },
+            {
+                "@type": "ListItem",
+                position: 2,
+                name: "Website",
+                item: `${siteUrl}/website/`,
+            },
+        ],
+    },
+    {
+        "@type": "ItemList",
+        name: "Website portfolio",
+        numberOfItems: websites.length,
+        itemListElement: websites.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+                "@type": "WebSite",
+                name: project.title,
+                url: project.url,
+                description: project.result,
+                dateCreated: String(project.year),
+                creator: { "@id": `${siteUrl}/#person` },
+            },
+        })),
+    },
+];
+---
+
+<html lang="en">
+    <head>
+        <Head
+            title="Website Portfolio — Web Development by Zaky Mubarok"
+            description="Selected websites built end to end by Zaky Mubarok: exam platforms, directories, and web apps, from the layout to the server."
+            image="/og-website.jpg"
+            imageAlt="From layout to the server — website development by Zaky Mubarok"
+            pageType="CollectionPage"
+            jsonLd={websiteSchema}
+        />
+    </head>
+    <body class="bg-white-1 min-h-screen px-6 pt-12 pb-24 md:px-16 md:pb-12 max-w-[1600px] mx-auto">
+        <Navbar current="/website" />
+
+        <main class="mt-16 md:mt-24">
+            <section
+                class="grid grid-cols-4 gap-x-8 gap-y-10 md:grid-cols-12 md:items-end"
+                aria-labelledby="page-title"
+            >
+                <div class="col-span-4 md:col-span-7">
+                    <h1 id="page-title" class="mt-4 text-h1 text-ink">
+                        From layout to the server.
+                    </h1>
+                </div>
+
+                <div class="col-span-4 md:col-span-4 md:col-start-9">
+                    <p class="max-w-md font-gs text-lead leading-relaxed text-ink-soft">
+                        I take a site from the first wireframe to the database.
+                        Each entry below links to the live site and, where the
+                        repository is public, to the code.
+                    </p>
+
+                    <a
+                        href={`mailto:${email}?subject=${websiteSubject}`}
+                        class="group mt-8 inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-ink px-5 font-gs text-meta font-medium text-white-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                        <span class="relative block overflow-hidden py-[0.12em] text-white-1">
+                            <span class="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full motion-reduce:transition-none">
+                                Start a website brief
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-0 block translate-y-full py-[0.12em] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 motion-reduce:transition-none"
+                            >
+                                Start a website brief
+                            </span>
+                        </span>
+                        <span
+                            aria-hidden="true"
+                            class="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                        >
+                            <ArrowUpRight
+                                class="block"
+                                size={14}
+                                stroke-width={1.75}
+                            />
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="mt-16 md:mt-24" aria-labelledby="work-title">
+                <h2 id="work-title" class="sr-only">
+                    Selected work
+                </h2>
+
+                <ol class="border-t border-line">
+                    {websites.map((project, index) => {
+                        const number = String(index + 1).padStart(2, "0");
+                        // Baris bergantian: gambar kanan, lalu kiri.
+                        const flipped = index % 2 === 1;
+
+                        return (
+                            <li class="border-b border-line">
+                                <article class="group grid grid-cols-4 gap-x-8 gap-y-8 py-10 md:grid-cols-12 md:py-14">
+                                    <figure
+                                        class:list={[
+                                            "col-span-4",
+                                            flipped
+                                                ? "md:order-2 md:col-span-7 md:col-start-6"
+                                                : "md:col-span-7 md:col-start-1",
+                                        ]}
+                                    >
+                                        <a
+                                            href={project.url}
+                                            target="_blank"
+                                            rel="noopener"
+                                            aria-label={`Visit site: ${project.title} (opens in a new tab)`}
+                                            class="block overflow-hidden border border-line bg-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                                        >
+                                            <Image
+                                                src={project.cover.src}
+                                                alt={project.cover.alt}
+                                                widths={[480, 768, 1024, 1472]}
+                                                sizes="(min-width: 768px) calc(58vw - 6rem), calc(100vw - 3rem)"
+                                                format="webp"
+                                                quality={82}
+                                                priority={
+                                                    index === 0
+                                                        ? true
+                                                        : undefined
+                                                }
+                                                class="block h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none group-hover:scale-[1.015]"
+                                            />
+                                        </a>
+                                    </figure>
+
+                                    <div
+                                        class:list={[
+                                            "col-span-4 flex flex-col justify-between gap-8",
+                                            flipped
+                                                ? "md:order-1 md:col-span-4 md:col-start-1"
+                                                : "md:col-span-4 md:col-start-9",
+                                        ]}
+                                    >
+                                        <div>
+                                            <div class="flex items-baseline justify-between gap-4 font-gs text-micro text-ink-soft">
+                                                <span class="tabular-nums">
+                                                    {number} / {total}
+                                                </span>
+                                                <span class="tabular-nums">
+                                                    {project.year}
+                                                </span>
+                                            </div>
+
+                                            <h3 class="mt-3 font-display text-h4 text-ink">
+                                                <a
+                                                    href={project.url}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    class="link-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                                                >
+                                                    {project.title}
+                                                </a>
+                                            </h3>
+
+                                            <p class="mt-3 font-gs text-body leading-relaxed text-ink">
+                                                {project.result}
+                                            </p>
+
+                                            {project.stack && (
+                                                <p class="mt-4 font-gs text-micro leading-snug text-ink-soft">
+                                                    <span class="sr-only">
+                                                        Built with:{" "}
+                                                    </span>
+                                                    {project.stack}
+                                                </p>
+                                            )}
+                                        </div>
+
+                                        <ProjectLinks
+                                            url={project.url}
+                                            repo={project.repo}
+                                            title={project.title}
+                                        />
+                                    </div>
+                                </article>
+                            </li>
+                        );
+                    })}
+                </ol>
+            </section>
+
+            <!-- Jenis pekerjaan yang berulang di daftar di atas. -->
+            <section class="mt-20 md:mt-28" aria-labelledby="scope-title">
+                <div class="grid grid-cols-4 gap-x-8 gap-y-6 md:grid-cols-12">
+                    <h2
+                        id="scope-title"
+                        class="col-span-4 label text-ink-soft md:col-span-3"
+                    >
+                        What I build
+                    </h2>
+
+                    <ul class="col-span-4 divide-y divide-line border-t border-line md:col-span-8 md:col-start-5">
+                        {services.map((service, index) => (
+                            <li class="grid grid-cols-[2rem_1fr] items-baseline gap-x-3 gap-y-1 py-4 md:grid-cols-[2.5rem_1fr_1.4fr] md:gap-x-6">
+                                <span
+                                    aria-hidden="true"
+                                    class="font-gs text-micro tabular-nums text-ink-soft"
+                                >
+                                    {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <h3 class="font-display text-lead text-ink">
+                                    {service.title}
+                                </h3>
+                                <p class="col-start-2 font-gs text-meta leading-relaxed text-ink-soft md:col-start-3">
+                                    {service.detail}
+                                </p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
+
+            <Contact email={email} />
+        </main>
+    </body>
+</html>

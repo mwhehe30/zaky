@@ -1,0 +1,464 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Head from "../components/Head.astro";
+import Contact from "../components/Contact.astro";
+import { siteUrl } from "../site";
+import portrait from "../assets/me.png";
+
+const email = "zaky.mubarok4529@gmail.com";
+
+// A real sequence, so it is a real ordered list.
+const path = [
+    {
+        year: "2023",
+        text: "Started taking drawing seriously, after drawing since childhood.",
+    },
+    {
+        year: "2024",
+        text: "Started building websites.",
+    },
+    {
+        year: "2025",
+        text: "Top 10 finalist at Web in Action, UPN Veteran Jakarta.",
+    },
+    {
+        year: "2026",
+        text: "First place at LKS Kota Banjar, fourth at LKS Jawa Barat, and Coding Camp completed with distinction.",
+    },
+];
+
+const process = [
+    {
+        title: "Illustration",
+        steps: [
+            "I send a rough pencil sketch first. Proportions and pose get fixed on paper, where a change takes minutes.",
+            "Once you approve it, I add line and colour in Krita. Revisions happen step by step, so the finished drawing holds no surprises.",
+        ],
+    },
+    {
+        title: "Website",
+        steps: [
+            "We start with what the site does, which pages it needs, and the deadline. Layout and interface get agreed before I write any code.",
+            "Then I build all of it, from the front end to the server.",
+        ],
+    },
+];
+
+type Credential = {
+    title: string;
+    detail?: string;
+    date: string;
+    href: string;
+};
+
+type Group = {
+    name: string;
+    items: Credential[];
+    collapsed?: boolean;
+};
+
+const groups: Group[] = [
+    {
+        name: "Programs",
+        items: [
+            {
+                title: "Coding Camp 2026, Full-Stack Web Developer",
+                detail: "Dicoding × DBS Foundation. Completed with distinction.",
+                date: "May 2026",
+                href: "/credentials/coding-camp-2026-certificate.pdf",
+            },
+            {
+                title: "Samsung Innovation Campus Batch 8, Stage 1",
+                detail: "Full-Stack Web Developer. Certificate of completion.",
+                date: "May 2026",
+                href: "/credentials/sic-batch-8-stage-1.pdf",
+            },
+        ],
+    },
+    {
+        name: "Competitions",
+        items: [
+            {
+                title: "1st place, LKS Kota Banjar",
+                detail: "Web technologies",
+                date: "May 2026",
+                href: "/credentials/lks-kota-banjar.pdf",
+            },
+            {
+                title: "4th place, LKS Jawa Barat",
+                detail: "Web technologies",
+                date: "June 2026",
+                href: "/credentials/lks-provinsi-2026.pdf",
+            },
+            {
+                title: "Top 10 finalist, Web in Action",
+                detail: "KSM Multimedia, UPN Veteran Jakarta",
+                date: "2025",
+                href: "/credentials/web-in-action-2025-finalist.pdf",
+            },
+        ],
+    },
+    {
+        name: "Courses and tests",
+        collapsed: true,
+        items: [
+            {
+                title: "Menjadi React Web Developer Expert",
+                detail: "Dicoding",
+                date: "July 2026",
+                href: "/credentials/dicoding-course-418.pdf",
+            },
+            {
+                title: "Belajar Fundamental Aplikasi Web dengan React",
+                detail: "Dicoding",
+                date: "June 2026",
+                href: "/credentials/dicoding-course-413.pdf",
+            },
+            {
+                title: "English for Business Communication",
+                detail: "TBI × Dicoding. Score 84.",
+                date: "April 2026",
+                href: "/credentials/english-business-communication-2026.pdf",
+            },
+            {
+                title: "TOEIC Listening & Reading",
+                detail: "Score 590",
+                date: "2026",
+                href: "/credentials/TOEIC.pdf",
+            },
+            {
+                title: "Belajar Membuat Aplikasi Web dengan React",
+                detail: "Dicoding",
+                date: "February 2026",
+                href: "/credentials/dicoding-course-403.pdf",
+            },
+            {
+                title: "Belajar Back-End Pemula dengan JavaScript",
+                detail: "Dicoding",
+                date: "February 2026",
+                href: "/credentials/dicoding-course-261.pdf",
+            },
+            {
+                title: "Belajar Membuat Front-End Web untuk Pemula",
+                detail: "Dicoding",
+                date: "January 2026",
+                href: "/credentials/dicoding-course-315.pdf",
+            },
+            {
+                title: "Belajar Dasar Pemrograman JavaScript",
+                detail: "Dicoding",
+                date: "January 2026",
+                href: "/credentials/dicoding-course-256.pdf",
+            },
+            {
+                title: "Belajar Dasar Pemrograman Web",
+                detail: "Dicoding",
+                date: "January 2026",
+                href: "/credentials/dicoding-course-123.pdf",
+            },
+        ],
+    },
+];
+
+const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+
+const workLinks = [
+    { href: "/illustration", label: "See illustrations" },
+    { href: "/website", label: "See websites" },
+];
+
+const aboutSchema = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
+        {
+            "@type": "ListItem",
+            position: 2,
+            name: "About",
+            item: `${siteUrl}/about/`,
+        },
+    ],
+};
+---
+
+<html lang="en">
+    <head>
+        <Head
+            title="About Zaky Mubarok — Illustrator & Web Developer"
+            description="Zaky Mubarok is an illustrator and website developer based in Banjar, West Java. His path, how a commission runs, and the certificates behind the work."
+            image="/og-about.jpg"
+            imageAlt="About Zaky Mubarok, illustrator and website developer"
+            type="profile"
+            pageType="AboutPage"
+            jsonLd={aboutSchema}
+        />
+    </head>
+    <body class="bg-white-1 min-h-screen px-6 pt-12 pb-24 md:px-16 md:pb-12 max-w-[1600px] mx-auto">
+        <Navbar current="/about" />
+
+        <main class="mt-20">
+            <!-- Same opening as the illustration and website pages. -->
+            <section
+                class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12 md:items-end"
+                aria-labelledby="page-title"
+            >
+                <h1
+                    id="page-title"
+                    class="col-span-4 text-h1 text-ink md:col-span-7"
+                >
+                    I started with a pencil.
+                </h1>
+
+                <div class="col-span-4 md:col-span-4 md:col-start-9">
+                    <p class="max-w-md font-gs text-lead leading-relaxed text-ink-soft">
+                        Illustrator and website developer in Banjar, West Java.
+                    </p>
+
+                    <p class="mt-6 inline-flex items-center gap-2 font-gs text-meta text-ink">
+                        <span
+                            aria-hidden="true"
+                            class="size-1.5 shrink-0 rounded-full bg-yellow-1"
+                        ></span>
+                        Available for work
+                    </p>
+                </div>
+            </section>
+
+            <!-- Portrait and the short version -->
+            <section class="mt-16 grid grid-cols-4 gap-x-8 gap-y-10 md:mt-24 md:grid-cols-12">
+                <figure class="col-span-4 md:col-span-4">
+                    <div class="aspect-square overflow-hidden">
+                        <Image
+                            src={portrait}
+                            alt="Portrait of Zaky Mubarok"
+                            widths={[480, 720, 960]}
+                            sizes="(min-width: 768px) 30vw, calc(100vw - 3rem)"
+                            format="webp"
+                            quality={82}
+                            priority
+                            class="h-full w-full object-cover"
+                        />
+                    </div>
+                    <figcaption class="mt-3 font-gs text-meta text-ink-soft">
+                        Banjar, 2026
+                    </figcaption>
+                </figure>
+
+                <div class="col-span-4 font-gs md:col-span-6 md:col-start-6">
+                    <p class="text-h4">
+                        I've drawn since I was a kid, and built websites since
+                        2024. I do both for commission.
+                    </p>
+
+                    <p class="mt-8 max-w-xl text-body leading-relaxed text-ink-soft">
+                        Honestly, I picked my major because a friend picked it,
+                        and then I stayed. Pencil and Krita for drawings, HTML,
+                        CSS, React, Next.js, Vue and Laravel for websites.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                        {
+                            workLinks.map((link) => (
+                                <a
+                                    href={link.href}
+                                    class="group inline-flex items-center gap-1.5 text-meta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                                >
+                                    <span class="link-underline">
+                                        {link.label}
+                                    </span>
+                                    <span
+                                        aria-hidden="true"
+                                        class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                                    >
+                                        <ArrowUpRight
+                                            class="block"
+                                            size={14}
+                                            stroke-width={1.75}
+                                        />
+                                    </span>
+                                </a>
+                            ))
+                        }
+                    </div>
+                </div>
+            </section>
+
+            <!-- Path: years left, what happened right -->
+            <section
+                class="mt-24 border-t border-line pt-8 md:mt-32 md:pt-10"
+                aria-labelledby="path-title"
+            >
+                <div class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12">
+                    <h2
+                        id="path-title"
+                        class="col-span-4 label text-ink-soft md:col-span-3"
+                    >
+                        Path
+                    </h2>
+
+                    <ol class="col-span-4 border-t border-line font-gs text-meta md:col-span-9">
+                        {
+                            path.map((step) => (
+                                <li class="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-line py-3 md:grid-cols-[6rem_1fr]">
+                                    <span class="tabular-nums text-ink-soft">
+                                        {step.year}
+                                    </span>
+                                    <span class="max-w-xl text-ink">
+                                        {step.text}
+                                    </span>
+                                </li>
+                            ))
+                        }
+                    </ol>
+                </div>
+            </section>
+
+            <!-- How a commission runs -->
+            <section
+                class="mt-24 border-t border-line pt-8 md:mt-32 md:pt-10"
+                aria-labelledby="process-title"
+            >
+                <div class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12">
+                    <h2
+                        id="process-title"
+                        class="col-span-4 label text-ink-soft md:col-span-3"
+                    >
+                        How I work
+                    </h2>
+
+                    <div class="col-span-4 min-w-0 md:col-span-9">
+                        <div class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
+                            {
+                                process.map((lane) => (
+                                    <div>
+                                        <h3 class="font-gs text-meta font-medium text-ink">
+                                            {lane.title}
+                                        </h3>
+                                        <div class="mt-3 max-w-md space-y-3 font-gs text-body leading-relaxed text-ink">
+                                            {lane.steps.map((step) => (
+                                                <p>{step}</p>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))
+                            }
+                        </div>
+
+                        <p class="mt-10 max-w-xl font-gs text-meta text-ink-soft">
+                            If a brief is thin, I ask questions before I quote.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Credentials: same row as the home page list, every row opens its PDF -->
+            <section
+                id="credentials"
+                class="mt-24 scroll-mt-8 border-t border-line pt-8 md:mt-32 md:pt-10"
+                aria-labelledby="credentials-title"
+            >
+                <div class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12">
+                    <h2
+                        id="credentials-title"
+                        class="col-span-4 label text-ink-soft md:col-span-3"
+                    >
+                        Credentials
+                    </h2>
+
+                    <div class="col-span-4 min-w-0 md:col-span-9">
+                        <p class="font-gs text-meta text-ink-soft">
+                            {total} certificates. Each one opens as a PDF.
+                        </p>
+
+                        <div class="mt-8 space-y-10">
+                            {
+                                groups.map((group) => {
+                                    const list = (
+                                        <ul class="font-gs text-meta">
+                                            {group.items.map((item) => (
+                                                <li class="border-b border-line">
+                                                    <a
+                                                        href={item.href}
+                                                        target="_blank"
+                                                        rel="noopener"
+                                                        class="group grid grid-cols-1 gap-y-1 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-8"
+                                                    >
+                                                        <span class="min-w-0">
+                                                            <span class="link-underline text-ink">
+                                                                {item.title}
+                                                            </span>
+                                                            {item.detail && (
+                                                                <span class="mt-0.5 block text-micro leading-snug text-ink-soft">
+                                                                    {item.detail}
+                                                                </span>
+                                                            )}
+                                                        </span>
+                                                        <span class="tabular-nums text-ink-soft">
+                                                            {item.date}
+                                                        </span>
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    );
+
+                                    if (group.collapsed) {
+                                        return (
+                                            <details class="more">
+                                                <summary class="flex cursor-pointer items-baseline justify-between gap-4 border-y border-line py-3 font-gs text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                                                    <span class="font-medium text-ink">
+                                                        {group.name}
+                                                    </span>
+                                                    <span class="text-ink-soft">
+                                                        <span class="when-closed">
+                                                            Show {group.items.length}
+                                                        </span>
+                                                        <span class="when-open">
+                                                            Hide
+                                                        </span>
+                                                    </span>
+                                                </summary>
+                                                {list}
+                                            </details>
+                                        );
+                                    }
+
+                                    return (
+                                        <div>
+                                            <h3 class="mb-3 font-gs text-meta font-medium text-ink">
+                                                {group.name}
+                                            </h3>
+                                            <div class="border-t border-line">
+                                                {list}
+                                            </div>
+                                        </div>
+                                    );
+                                })
+                            }
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <Contact email={email} />
+        </main>
+
+        <style>
+            .more > summary {
+                list-style: none;
+            }
+
+            .more > summary::-webkit-details-marker {
+                display: none;
+            }
+
+            .more:not([open]) .when-open,
+            .more[open] .when-closed {
+                display: none;
+            }
+        </style>
+    </body>
+</html>

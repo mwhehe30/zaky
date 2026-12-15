@@ -1,0 +1,47 @@
+/**
+ * Plus Jakarta Sans — variable font
+ * Tokotype (Google Fonts)
+ *
+ * Axis: wght 200–800. Dipakai untuk display dan body.
+ */
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/fonts/PlusJakartaSans-Variable.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("/fonts/PlusJakartaSans-VariableItalic.woff2") format("woff2");
+    font-weight: 200 800;
+    font-style: italic;
+    font-display: swap;
+}
+
+/**
+* General Sans — variable font
+* Designed by Frode Helland (Indian Type Foundry)
+* https://www.fontshare.com/fonts/general-sans
+*
+* Axis: wght 200–700, jadi semua ketebalan cukup dari 1 file
+* per style (normal + italic). Pakai `font-weight` biasa di CSS.
+*/
+
+@font-face {
+    font-family: "General Sans";
+    src: url("/fonts/GeneralSans-Variable.woff2") format("woff2");
+    font-weight: 200 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "General Sans";
+    src: url("/fonts/GeneralSans-VariableItalic.woff2") format("woff2");
+    font-weight: 200 700;
+    font-style: italic;
+    font-display: swap;
+}

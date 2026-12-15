@@ -1,0 +1,166 @@
+---
+import { site as configuredSite } from "../site";
+
+interface Props {
+    title: string;
+    description: string;
+    /** Path or absolute URL of the share image. Defaults to /og.jpg. */
+    image?: string;
+    imageAlt?: string;
+    /** og:type for the page. */
+    type?: "website" | "profile" | "article";
+    /** schema.org type for the page itself. */
+    pageType?: "WebPage" | "ProfilePage" | "CollectionPage" | "AboutPage";
+    /** Keep a page out of search results (404, thank-you pages). */
+    noindex?: boolean;
+    /** Extra structured data for this page only. */
+    jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+    title,
+    description,
+    image = "/og.jpg",
+    imageAlt = "Zaky Mubarok, illustrator and website developer in Banjar, West Java",
+    type = "website",
+    pageType = "WebPage",
+    noindex = false,
+    jsonLd,
+} = Astro.props;
+
+const site = Astro.site ?? new URL(configuredSite);
+const siteUrl = site.href.replace(/\/$/, "");
+
+// Astro writes /about as a directory, and the sitemap lists /about/, so the
+// canonical follows the same shape.
+const path =
+    Astro.url.pathname === "/"
+        ? "/"
+        : `${Astro.url.pathname.replace(/\/$/, "")}/`;
+const canonical = new URL(path, site).href;
+const shareImage = new URL(image, site).href;
+
+const person = {
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: "Zaky Mubarok",
+    url: `${siteUrl}/`,
+    image: new URL("/portrait.jpg", site).href,
+    jobTitle: "Illustrator and website developer",
+    description:
+        "Illustrator and website developer based in Banjar, West Java, working in English for illustration commissions and website builds.",
+    email: "zaky.mubarok4529@gmail.com",
+    address: {
+        "@type": "PostalAddress",
+        addressLocality: "Banjar",
+        addressRegion: "West Java",
+        addressCountry: "ID",
+    },
+    knowsAbout: [
+        "Illustration",
+        "Character design",
+        "Web development",
+        "Front-end development",
+        "Back-end development",
+        "Laravel",
+        "React",
+        "Next.js",
+        "Vue",
+    ],
+    award: [
+        "1st place, LKS Kota Banjar, web technologies, 2026",
+        "Top 10 finalist, Web in Action, UPN Veteran Jakarta, 2025",
+    ],
+    sameAs: [
+        "https://instagram.com/bingungfweh",
+        "https://linkedin.com/in/zaky-mubarok-469128328",
+        "https://github.com/mwhehe30",
+    ],
+};
+
+const website = {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: "Zaky Mubarok",
+    description:
+        "Portfolio of Zaky Mubarok, an illustrator and website developer in Banjar, West Java.",
+    inLanguage: "en",
+    publisher: { "@id": `${siteUrl}/#person` },
+};
+
+const pageSchema = {
+    "@type": pageType,
+    "@id": `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@id": `${siteUrl}/#person` },
+    mainEntity: { "@id": `${siteUrl}/#person` },
+    inLanguage: "en",
+};
+
+const graph = [
+    person,
+    website,
+    pageSchema,
+    ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content="Zaky Mubarok" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="color-scheme" content="light" />
+<meta
+    name="robots"
+    content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
+/>
+{!noindex && <link rel="canonical" href={canonical} />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Zaky Mubarok" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content={shareImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={shareImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<link
+    rel="preload"
+    href="/fonts/PlusJakartaSans-Variable.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+/>
+<link
+    rel="preload"
+    href="/fonts/GeneralSans-Variable.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+/>
+
+<script
+    type="application/ld+json"
+    set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}
+/>

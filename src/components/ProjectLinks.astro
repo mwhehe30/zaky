@@ -1,0 +1,53 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+interface Props {
+    url?: string;
+    repo?: string;
+    title: string;
+}
+
+const { url, repo, title } = Astro.props;
+---
+
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 font-gs text-meta">
+    {
+        url && (
+            <a
+                href={url}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Visit site: ${title} (opens in a new tab)`}
+                class="group inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+                <span class="link-underline">Visit site</span>
+                <span
+                    aria-hidden="true"
+                    class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                >
+                    <ArrowUpRight class="block" size={14} stroke-width={1.75} />
+                </span>
+            </a>
+        )
+    }
+
+    {
+        repo && (
+            <a
+                href={repo}
+                target="_blank"
+                rel="noopener"
+                aria-label={`Code: ${title} on GitHub (opens in a new tab)`}
+                class="group inline-flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+                <span class="link-underline">Code</span>
+                <span
+                    aria-hidden="true"
+                    class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                >
+                    <ArrowUpRight class="block" size={14} stroke-width={1.75} />
+                </span>
+            </a>
+        )
+    }
+</div>

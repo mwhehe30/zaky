@@ -1,0 +1,106 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+
+interface Props {
+    email: string;
+    location?: string;
+    timezone?: string;
+}
+
+const {
+    email,
+    location = "Banjar, West Java",
+    timezone = "GMT+7",
+} = Astro.props;
+
+const briefs = [
+    {
+        subject: "Illustration commission",
+        action: "Start an illustration brief",
+    },
+    {
+        subject: "Website project",
+        action: "Start a website brief",
+    },
+];
+
+// Ganti USERNAME dengan handle kamu.
+const socials = [
+    { label: "Instagram", href: "https://instagram.com/bingungfweh" },
+    {
+        label: "LinkedIn",
+        href: "https://linkedin.com/in/zaky-mubarok-469128328",
+    },
+    { label: "GitHub", href: "https://github.com/mwhehe30" },
+];
+---
+
+<section id="contact" class="mt-24 border-t border-line pt-8 md:mt-32 md:pt-10">
+    <div class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12">
+        <h2 class="col-span-4 label text-ink-soft md:col-span-3">Contact</h2>
+
+        <div class="col-span-4 min-w-0 md:col-span-9">
+            <a
+                href={`mailto:${email}`}
+                class="group inline-block max-w-full wrap-break-word text-[clamp(1.25rem,5.4vw,1.75rem)] tracking-[-0.04em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink md:text-[min(2.8rem,4vw)]"
+            >
+                <span class="link-underline">{email}</span>
+                <span
+                    aria-hidden="true"
+                    class="ml-2 inline-block text-ink-soft transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
+                >
+                    <ArrowUpRight
+                        class="block size-[0.8em]"
+                        size={22}
+                        stroke-width={1.75}
+                    />
+                </span>
+            </a>
+
+            <div class="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                {briefs.map((brief) => (
+                    <a
+                        href={`mailto:${email}?subject=${encodeURIComponent(brief.subject)}`}
+                        class="group inline-flex items-center gap-1.5 text-meta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                    >
+                        <span class="link-underline">{brief.action}</span>
+                        <span
+                            aria-hidden="true"
+                            class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        >
+                            <ArrowUpRight
+                                class="block"
+                                size={14}
+                                stroke-width={1.75}
+                            />
+                        </span>
+                    </a>
+                ))}
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 font-gs text-meta">
+                {socials.map((social) => (
+                    <a
+                        href={social.href}
+                        target="_blank"
+                        rel="me noopener"
+                        class="link-underline text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                    >
+                        {social.label}
+                    </a>
+                ))}
+            </div>
+
+            <div class="mt-8 flex flex-col gap-1.5 border-t border-line/60 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-meta text-ink-soft">
+                    Have a project in mind? Send a brief and I'll typically
+                    respond within a day.
+                </p>
+
+                <p class="text-meta text-ink-soft">
+                    {location} <span aria-hidden="true">·</span> {timezone}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>

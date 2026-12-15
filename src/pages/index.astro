@@ -1,0 +1,269 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Head from "../components/Head.astro";
+import Contact from "../components/Contact.astro";
+import heroImage from "../assets/hero.jpg";
+import moiFinal from "../assets/illustrations/moi-final.png";
+import furinaFinal from "../assets/illustrations/furina-1-final.png";
+import bsa from "../assets/websites/bsa.png";
+import gaps from "../assets/websites/gaps.png";
+
+const email = "zaky.mubarok4529@gmail.com";
+
+type Media = {
+    src: ImageMetadata;
+    alt: string;
+};
+
+const work: Array<{
+    href: string;
+    title: string;
+    meta: string;
+    cover: Media;
+}> = [
+    {
+        href: "/illustration",
+        title: "Moi",
+        meta: "Illustration · 2026",
+        cover: {
+            src: moiFinal,
+            alt: "Finished portrait of a character in flat colour, green hair with purple highlights",
+        },
+    },
+    {
+        href: "/website",
+        title: "Buweuk Sipit Academy",
+        meta: "Website · 2026",
+        cover: {
+            src: bsa,
+            alt: "Laptop on a wooden desk showing the Buweuk Sipit Academy admin login screen",
+        },
+    },
+    {
+        href: "/illustration",
+        title: "Furina",
+        meta: "Illustration · 2026",
+        cover: {
+            src: furinaFinal,
+            alt: "Finished portrait of Furina with white hair, a red outfit, and a pink background",
+        },
+    },
+    {
+        href: "/website",
+        title: "GapS",
+        meta: "Website · 2025",
+        cover: {
+            src: gaps,
+            alt: "Laptop in a grey studio showing the GapS landing page",
+        },
+    },
+];
+
+const categories = [
+    { href: "/illustration", label: "Illustration" },
+    { href: "/website", label: "Website" },
+];
+---
+
+<html lang="en">
+    <head>
+        <Head
+            title="Zaky Mubarok — Illustrator & Website Developer in Banjar"
+            description="Portfolio of Zaky Mubarok, an illustrator and website developer in Banjar, West Java. Character illustration commissions and websites built end to end."
+            type="profile"
+            pageType="ProfilePage"
+        />
+    </head>
+    <body class="bg-white-1 min-h-screen px-6 pt-12 pb-24 md:px-16 md:pb-12 max-w-[1600px] mx-auto">
+        <Navbar current="/" />
+
+        <!-- Hero / Headline -->
+        <main class="mt-20">
+            <section class="grid grid-cols-4 gap-x-8 md:grid-cols-12">
+                <h1 class="col-span-4 text-h1 text-ink md:col-span-8">
+                    I illustrate and build websites.
+                </h1>
+                <p class="col-span-4 mt-8 max-w-2xl font-gs text-body text-ink-soft xl:col-span-4 xl:col-start-9 xl:mt-0 xl:self-end xl:text-lead">
+                    Drawings start as a pencil sketch, so you see the rough
+                    before any colour goes down. Websites I build end to end,
+                    from the layout to the server.
+                </p>
+            </section>
+
+            <section class="mt-24">
+                <article>
+                    <div class="aspect-[4/3] overflow-hidden md:aspect-[16/10]">
+                        <Image
+                            src={heroImage}
+                            alt="Laptop, drawing tablet, and pen on a yellow desk"
+                            widths={[480, 768, 1024, 1280, 1472, 1920]}
+                            sizes="(min-width: 1600px) 1472px, (min-width: 768px) calc(100vw - 8rem), calc(100vw - 3rem)"
+                            format="webp"
+                            quality={82}
+                            priority
+                            class="w-full h-full object-cover object-center"
+                        />
+                    </div>
+                    <div class="mt-3 flex flex-col gap-1 text-meta text-ink-soft md:flex-row md:justify-between md:gap-6">
+                        <span class="font-gs font-medium text-ink md:shrink-0">
+                            Available for work
+                        </span>
+                        <span class="font-gs md:text-right">
+                            Illustration &amp; Website development, 2026
+                        </span>
+                    </div>
+                </article>
+            </section>
+
+            <section class="mt-24 md:mt-32" aria-labelledby="work-title">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-b border-line pb-3">
+                    <h2 id="work-title" class="label text-ink-soft">
+                        Recent work
+                    </h2>
+
+                    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 font-gs text-meta">
+                        {categories.map((link) => (
+                            <a
+                                href={link.href}
+                                class="link-underline text-ink-soft hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2">
+                    {work.map((item) => (
+                        <a
+                            href={item.href}
+                            class="work-card group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                        >
+                            <div class="overflow-hidden border border-line bg-paper">
+                                <Image
+                                    src={item.cover.src}
+                                    alt={item.cover.alt}
+                                    widths={[480, 768, 1024]}
+                                    sizes="(min-width: 768px) 45vw, calc(100vw - 3rem)"
+                                    format="webp"
+                                    quality={82}
+                                    class="block h-auto w-full"
+                                />
+                            </div>
+                            <div class="mt-2 flex items-baseline justify-between gap-4 font-gs text-meta">
+                                <span class="work-title link-underline text-ink">
+                                    {item.title}
+                                </span>
+                                <span class="text-ink-soft">{item.meta}</span>
+                            </div>
+                        </a>
+                    ))}
+                </div>
+            </section>
+
+            <section class="mt-24 md:mt-32">
+                <div class="grid grid-cols-4 gap-x-8 gap-y-6 md:grid-cols-12">
+                    <div class="col-span-4 font-gs md:col-span-9 md:col-start-3">
+                        <p class="text-h4">
+                            I'm Zaky, based in Banjar, West Java. I've been
+                            drawing since childhood and building websites since
+                            2024.
+                        </p>
+
+                        <ul class="mt-10 border-t border-line font-gs text-meta">
+                            <li class="border-b border-line">
+                                <a
+                                    href="/credentials/lks-kota-banjar.pdf"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="group flex items-baseline justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                >
+                                    <span class="link-underline text-ink">
+                                        1st place, LKS Kota Banjar — web
+                                        technologies
+                                    </span>
+                                    <span class="tabular-nums text-ink-soft">
+                                        2026
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="border-b border-line">
+                                <a
+                                    href="/credentials/web-in-action-2025-finalist.pdf"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="group flex items-baseline justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                >
+                                    <span class="link-underline text-ink">
+                                        Top 10 finalist, Web in Action — UPN
+                                        Veteran Jakarta
+                                    </span>
+                                    <span class="tabular-nums text-ink-soft">
+                                        2025
+                                    </span>
+                                </a>
+                            </li>
+                            <li class="border-b border-line">
+                                <a
+                                    href="/credentials/coding-camp-2026-certificate.pdf"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="group flex items-baseline justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                >
+                                    <span class="link-underline text-ink">
+                                        Coding Camp 2026 — full-stack web,
+                                        distinction
+                                    </span>
+                                    <span class="tabular-nums text-ink-soft">
+                                        2026
+                                    </span>
+                                </a>
+                            </li>
+                        </ul>
+
+                        <p class="mt-4 font-gs text-meta text-ink-soft">
+                            The full list of certificates sits on the{" "}
+                            <a
+                                href="/about#credentials"
+                                class="link-underline text-ink"
+                            >
+                                about page
+                            </a>
+                            .
+                        </p>
+
+                        <a
+                            href="/about"
+                            class="group mt-6 inline-flex items-center gap-1.5 text-meta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                        >
+                            <span class="link-underline">More about me</span>
+                            <span
+                                aria-hidden="true"
+                                class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            >
+                                <ArrowUpRight
+                                    class="block"
+                                    size={16}
+                                    stroke-width={1.75}
+                                />
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <Contact email={email} />
+        </main>
+
+        <style>
+            /* Hovering anywhere on the card draws the title's pencil line. */
+            .work-card:hover .work-title,
+            .work-card:focus-visible .work-title {
+                background-size: 100% 1px;
+            }
+        </style>
+    </body>
+</html>

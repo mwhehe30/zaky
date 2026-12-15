@@ -1,0 +1,73 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Head from "../components/Head.astro";
+import Contact from "../components/Contact.astro";
+
+const email = "zaky.mubarok4529@gmail.com";
+
+const routes = [
+    { href: "/website", label: "Websites" },
+    { href: "/illustration", label: "Illustrations" },
+    { href: "/about", label: "About" },
+];
+---
+
+<html lang="en">
+    <head>
+        <Head
+            title="Page not found | Zaky Mubarok"
+            description="This page does not exist. Websites, illustrations, and the about page are one click away."
+            noindex
+        />
+    </head>
+    <body class="bg-white-1 min-h-screen px-6 pt-12 pb-24 md:px-16 md:pb-12 max-w-[1600px] mx-auto">
+        <Navbar />
+
+        <main class="mt-20 md:mt-24">
+            <section class="grid grid-cols-4 gap-x-8 md:grid-cols-12">
+                <div class="col-span-4 flex items-baseline justify-between gap-6 font-gs text-meta text-ink-soft md:col-span-12">
+                    <span class="text-ink">Page not found</span>
+                    <span class="tabular-nums">404</span>
+                </div>
+
+                <h1 class="col-span-4 mt-8 text-h1 text-ink md:col-span-9 md:mt-10">
+                    This page isn't here.
+                </h1>
+
+                <p class="col-span-4 mt-6 max-w-xl font-gs text-lead text-ink-soft md:col-span-5 md:col-start-7 md:mt-10">
+                    The address may be old or mistyped. The work lives in two
+                    places, and the story behind it in a third.
+                </p>
+            </section>
+
+            <section class="mt-16 border-t border-line pt-8 md:mt-24 md:pt-10">
+                <ul class="grid grid-cols-4 gap-x-8 gap-y-4 md:grid-cols-12">
+                    {routes.map((route) => (
+                        <li class="col-span-4 md:col-span-4">
+                            <a
+                                href={route.href}
+                                class="group inline-flex items-center gap-1.5 text-lead focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                            >
+                                <span class="link-underline">{route.label}</span>
+                                <span
+                                    aria-hidden="true"
+                                    class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                                >
+                                    <ArrowUpRight
+                                        class="block"
+                                        size={16}
+                                        stroke-width={1.75}
+                                    />
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <Contact email={email} />
+        </main>
+    </body>
+</html>

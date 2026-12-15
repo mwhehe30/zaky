@@ -1,0 +1,624 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight } from "@lucide/astro";
+import "../styles/global.css";
+import Navbar from "../components/Navbar.astro";
+import Head from "../components/Head.astro";
+import Contact from "../components/Contact.astro";
+import { siteUrl } from "../site";
+
+// Pasangan sketsa + final — src/assets/illustrations/
+import moiSketch from "../assets/illustrations/moi-sketch.png";
+import moiFinal from "../assets/illustrations/moi-final.png";
+import furinaFinal from "../assets/illustrations/furina-1-final.png";
+import furinaSketch from "../assets/illustrations/furina-1-sketch.png";
+
+const email = "zaky.mubarok4529@gmail.com";
+const commissionSubject = encodeURIComponent("Illustration commission");
+
+type Media = {
+    src: ImageMetadata;
+    alt: string;
+};
+
+type Artwork = {
+    title: string;
+    year: number;
+    tag: string;
+    final: Media;
+    sketch?: Media;
+};
+
+// Furina belum punya file sketsa: kartunya tampil tanpa tombol Sketch.
+const illustrations: Artwork[] = [
+    {
+        title: "Moi",
+        year: 2026,
+        tag: "Character design",
+        sketch: {
+            src: moiSketch,
+            alt: "Pencil sketch of a character's head and shoulders, glasses drawn in light lines",
+        },
+        final: {
+            src: moiFinal,
+            alt: "Finished portrait of the same character in flat colour, green hair with purple highlights",
+        },
+    },
+    {
+        title: "Furina",
+        year: 2026,
+        tag: "Character design",
+        final: {
+            src: furinaFinal,
+            alt: "Finished portrait of Furina with white hair, a red outfit, and a pink background",
+        },
+        sketch: {
+            src: furinaSketch,
+            alt: "Pencil sketch of Furina's head and shoulders, line work before colour",
+        },
+    },
+];
+
+const illustrationSchema = [
+    {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+            {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: `${siteUrl}/`,
+            },
+            {
+                "@type": "ListItem",
+                position: 2,
+                name: "Illustration",
+                item: `${siteUrl}/illustration/`,
+            },
+        ],
+    },
+    {
+        "@type": "ItemList",
+        name: "Illustration portfolio",
+        numberOfItems: illustrations.length,
+        itemListElement: illustrations.map((art, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+                "@type": "VisualArtwork",
+                name: art.title,
+                artform: art.tag,
+                dateCreated: String(art.year),
+                creator: { "@id": `${siteUrl}/#person` },
+                url: `${siteUrl}/illustration/`,
+            },
+        })),
+    },
+];
+---
+
+<html lang="en">
+    <head>
+        <Head
+            title="Illustration Portfolio — Character Design by Zaky Mubarok"
+            description="Character illustration by Zaky Mubarok: portraits and character design drawn in pencil and finished in Krita, with the sketch behind each piece."
+            image="/og-illustration.jpg"
+            imageAlt="Pencil, then colour — illustration and character design by Zaky Mubarok"
+            pageType="CollectionPage"
+            jsonLd={illustrationSchema}
+        />
+    </head>
+    <body class="bg-white-1 min-h-screen px-6 pt-12 pb-24 md:px-16 md:pb-12 max-w-[1600px] mx-auto">
+        <Navbar current="/illustration" />
+
+        <main class="mt-20">
+            <section class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12 md:items-end">
+                <h1 class="col-span-4 text-h1 text-ink md:col-span-7">
+                    Pencil, then colour.
+                </h1>
+
+                <div class="col-span-4 md:col-span-4 md:col-start-9">
+                    <p class="max-w-md font-gs text-lead leading-relaxed text-ink-soft">
+                        Character work, drawn in pencil and finished in Krita.
+                        Where the rough survived, the card switches between the
+                        two.
+                    </p>
+
+                    <a
+                        href={`mailto:${email}?subject=${commissionSubject}`}
+                        class="group mt-8 inline-flex min-h-11 items-center gap-2 self-start rounded-lg bg-ink px-5 font-gs text-meta font-medium text-white-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    >
+                        <span class="relative block overflow-hidden py-[0.12em] text-white-1">
+                            <span class="block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full motion-reduce:transition-none">
+                                Open for commissions
+                            </span>
+                            <span
+                                aria-hidden="true"
+                                class="absolute inset-0 block translate-y-full py-[0.12em] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 motion-reduce:transition-none"
+                            >
+                                Open for commissions
+                            </span>
+                        </span>
+                        <span
+                            aria-hidden="true"
+                            class="transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                        >
+                            <ArrowUpRight
+                                class="block"
+                                size={14}
+                                stroke-width={1.75}
+                            />
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="mt-16 md:mt-24">
+                <h2 class="sr-only">Illustrations</h2>
+
+                <div class="columns-1 gap-4 sm:columns-2 sm:gap-6">
+                    {illustrations.map((art, index) => {
+                        const ratio = `${art.final.src.width} / ${art.final.src.height}`;
+
+                        return (
+                            <figure
+                                data-artwork
+                                data-revealed="false"
+                                class="mb-4 break-inside-avoid sm:mb-6"
+                            >
+                                <div
+                                    class="relative overflow-hidden border border-line bg-paper"
+                                    style={`aspect-ratio: ${ratio}`}
+                                >
+                                    <Image
+                                        src={art.final.src}
+                                        alt={art.final.alt}
+                                        widths={[400, 560, 720, 960]}
+                                        sizes="(min-width: 768px) 45vw, calc(100vw - 3rem)"
+                                        format="webp"
+                                        quality={82}
+                                        priority={
+                                            index === 0 ? true : undefined
+                                        }
+                                        class="artwork-final absolute inset-0 h-full w-full object-cover"
+                                    />
+
+                                    {art.sketch && (
+                                        <Image
+                                            src={art.sketch.src}
+                                            alt={art.sketch.alt}
+                                            widths={[400, 560, 720, 960]}
+                                            sizes="(min-width: 768px) 45vw, calc(100vw - 3rem)"
+                                            format="webp"
+                                            quality={82}
+                                            class="artwork-sketch absolute inset-0 h-full w-full object-cover"
+                                        />
+                                    )}
+
+                                    {art.sketch && (
+                                        <canvas
+                                            data-artwork-canvas
+                                            aria-hidden="true"
+                                            class="artwork-canvas absolute inset-0 block h-full w-full"
+                                        />
+                                    )}
+                                </div>
+
+                                <figcaption class="mt-2 flex items-baseline justify-between gap-4 font-gs">
+                                    <span class="min-w-0">
+                                        <span
+                                            data-artwork-title
+                                            class="block text-meta leading-snug text-ink"
+                                        >
+                                            {art.title}
+                                        </span>
+                                        <span class="block text-micro leading-snug text-ink-soft">
+                                            {art.tag} · {art.year}
+                                        </span>
+                                    </span>
+
+                                    {art.sketch && (
+                                        <button
+                                            type="button"
+                                            data-artwork-toggle
+                                            aria-pressed="false"
+                                            aria-label={`Show the pencil sketch of ${art.title}`}
+                                            class="shrink-0 cursor-pointer text-micro text-ink-soft transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                        >
+                                            <span
+                                                class="link-underline"
+                                                data-artwork-label
+                                            >
+                                                Sketch
+                                            </span>
+                                        </button>
+                                    )}
+                                </figcaption>
+                            </figure>
+                        );
+                    })}
+                </div>
+            </section>
+
+            <Contact email={email} />
+        </main>
+
+        <script>
+            // Sketch to final runs through a noise dissolve on the GPU: the
+            // two drawings are textures, and a value-noise field decides,
+            // grain by grain, which of them each pixel shows.
+            const VERTEX_SHADER = `
+                attribute vec2 a_position;
+                varying vec2 v_uv;
+
+                void main() {
+                    v_uv = a_position * 0.5 + 0.5;
+                    gl_Position = vec4(a_position, 0.0, 1.0);
+                }
+            `;
+
+            const FRAGMENT_SHADER = `
+                precision mediump float;
+
+                varying vec2 v_uv;
+                uniform sampler2D u_from;
+                uniform sampler2D u_to;
+                uniform vec2 u_from_size;
+                uniform vec2 u_to_size;
+                uniform vec2 u_box_size;
+                uniform float u_progress;
+                uniform float u_scale;
+                uniform float u_softness;
+
+                float hash(vec2 p) {
+                    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+                }
+
+                float value_noise(vec2 p) {
+                    vec2 i = floor(p);
+                    vec2 f = fract(p);
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(
+                        mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+                        mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+                        u.y
+                    );
+                }
+
+                /* Same framing as object-fit: cover, so the drawing does not
+                   stretch if the sketch and the final differ in ratio. */
+                vec2 cover_uv(vec2 uv, vec2 texture_size, vec2 box_size) {
+                    float texture_aspect = texture_size.x / texture_size.y;
+                    float box_aspect = box_size.x / box_size.y;
+                    vec2 scale = texture_aspect > box_aspect
+                        ? vec2(box_aspect / texture_aspect, 1.0)
+                        : vec2(1.0, texture_aspect / box_aspect);
+                    return (uv - 0.5) * scale + 0.5;
+                }
+
+                void main() {
+                    float grain = value_noise(v_uv * u_scale);
+                    /* Travels past both ends of the noise range, so the last
+                       frame is entirely the new drawing, not speckled. */
+                    float edge = (1.0 + u_softness)
+                        - (1.0 + 3.0 * u_softness) * u_progress;
+                    float mix_amount = smoothstep(edge - u_softness, edge + u_softness, grain);
+
+                    vec4 from_pixel = texture2D(u_from, cover_uv(v_uv, u_from_size, u_box_size));
+                    vec4 to_pixel = texture2D(u_to, cover_uv(v_uv, u_to_size, u_box_size));
+
+                    gl_FragColor = mix(from_pixel, to_pixel, mix_amount);
+                }
+            `;
+
+            const compile = (
+                gl: WebGLRenderingContext,
+                type: number,
+                source: string,
+            ) => {
+                const shader = gl.createShader(type);
+                if (!shader) return null;
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            };
+
+            const createDissolve = (canvas: HTMLCanvasElement) => {
+                const gl = canvas.getContext("webgl", {
+                    alpha: false,
+                    antialias: false,
+                    depth: false,
+                    premultipliedAlpha: false,
+                });
+                if (!gl) return null;
+
+                const program = gl.createProgram();
+                const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
+                const fragment = compile(
+                    gl,
+                    gl.FRAGMENT_SHADER,
+                    FRAGMENT_SHADER,
+                );
+                if (!program || !vertex || !fragment) return null;
+
+                gl.attachShader(program, vertex);
+                gl.attachShader(program, fragment);
+                gl.linkProgram(program);
+                if (!gl.getProgramParameter(program, gl.LINK_STATUS))
+                    return null;
+                gl.useProgram(program);
+
+                const buffer = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+                gl.bufferData(
+                    gl.ARRAY_BUFFER,
+                    new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+                    gl.STATIC_DRAW,
+                );
+
+                const position = gl.getAttribLocation(program, "a_position");
+                gl.enableVertexAttribArray(position);
+                gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+                const uniform = (name: string) =>
+                    gl.getUniformLocation(program, name);
+                const u = {
+                    from: uniform("u_from"),
+                    to: uniform("u_to"),
+                    fromSize: uniform("u_from_size"),
+                    toSize: uniform("u_to_size"),
+                    boxSize: uniform("u_box_size"),
+                    progress: uniform("u_progress"),
+                    scale: uniform("u_scale"),
+                    softness: uniform("u_softness"),
+                };
+
+                gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+                const textures = new WeakMap<
+                    HTMLImageElement,
+                    { texture: WebGLTexture; width: number; height: number }
+                >();
+
+                const textureFor = (image: HTMLImageElement) => {
+                    const cached = textures.get(image);
+                    if (cached) return cached;
+
+                    const texture = gl.createTexture();
+                    if (!texture) return null;
+                    gl.bindTexture(gl.TEXTURE_2D, texture);
+                    gl.texImage2D(
+                        gl.TEXTURE_2D,
+                        0,
+                        gl.RGBA,
+                        gl.RGBA,
+                        gl.UNSIGNED_BYTE,
+                        image,
+                    );
+                    gl.texParameteri(
+                        gl.TEXTURE_2D,
+                        gl.TEXTURE_MIN_FILTER,
+                        gl.LINEAR,
+                    );
+                    gl.texParameteri(
+                        gl.TEXTURE_2D,
+                        gl.TEXTURE_MAG_FILTER,
+                        gl.LINEAR,
+                    );
+                    gl.texParameteri(
+                        gl.TEXTURE_2D,
+                        gl.TEXTURE_WRAP_S,
+                        gl.CLAMP_TO_EDGE,
+                    );
+                    gl.texParameteri(
+                        gl.TEXTURE_2D,
+                        gl.TEXTURE_WRAP_T,
+                        gl.CLAMP_TO_EDGE,
+                    );
+
+                    const entry = {
+                        texture,
+                        width: image.naturalWidth,
+                        height: image.naturalHeight,
+                    };
+                    textures.set(image, entry);
+                    return entry;
+                };
+
+                const play = (
+                    from: HTMLImageElement,
+                    to: HTMLImageElement,
+                    onDone: () => void,
+                ) => {
+                    const fromTexture = textureFor(from);
+                    const toTexture = textureFor(to);
+                    if (!fromTexture || !toTexture) {
+                        onDone();
+                        return;
+                    }
+
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    const width = Math.max(
+                        1,
+                        Math.round(canvas.clientWidth * dpr),
+                    );
+                    const height = Math.max(
+                        1,
+                        Math.round(canvas.clientHeight * dpr),
+                    );
+                    if (canvas.width !== width || canvas.height !== height) {
+                        canvas.width = width;
+                        canvas.height = height;
+                    }
+                    gl.viewport(0, 0, canvas.width, canvas.height);
+
+                    gl.activeTexture(gl.TEXTURE0);
+                    gl.bindTexture(gl.TEXTURE_2D, fromTexture.texture);
+                    gl.uniform1i(u.from, 0);
+                    gl.activeTexture(gl.TEXTURE1);
+                    gl.bindTexture(gl.TEXTURE_2D, toTexture.texture);
+                    gl.uniform1i(u.to, 1);
+
+                    gl.uniform2f(
+                        u.fromSize,
+                        fromTexture.width,
+                        fromTexture.height,
+                    );
+                    gl.uniform2f(u.toSize, toTexture.width, toTexture.height);
+                    gl.uniform2f(u.boxSize, canvas.width, canvas.height);
+                    // Coarse blobs read as ink; a higher scale would look
+                    // like TV static instead of paper grain.
+                    gl.uniform1f(u.scale, 4.5);
+                    gl.uniform1f(u.softness, 0.08);
+
+                    const duration = 900;
+                    let start = 0;
+                    const draw = (now: number) => {
+                        if (!start) start = now;
+                        const progress = Math.min((now - start) / duration, 1);
+                        gl.uniform1f(u.progress, 1 - Math.pow(1 - progress, 3));
+                        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                        if (progress < 1) window.requestAnimationFrame(draw);
+                        else onDone();
+                    };
+                    window.requestAnimationFrame(draw);
+                };
+
+                return { play };
+            };
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)",
+            ).matches;
+
+            document
+                .querySelectorAll<HTMLElement>("[data-artwork]")
+                .forEach((card) => {
+                    const toggle = card.querySelector<HTMLButtonElement>(
+                        "[data-artwork-toggle]",
+                    );
+                    if (!toggle) return;
+
+                    const label = toggle.querySelector("[data-artwork-label]");
+                    const finalImage =
+                        card.querySelector<HTMLImageElement>(".artwork-final");
+                    const sketchImage =
+                        card.querySelector<HTMLImageElement>(".artwork-sketch");
+                    const canvas = card.querySelector<HTMLCanvasElement>(
+                        "[data-artwork-canvas]",
+                    );
+                    const title = card.querySelector(
+                        "[data-artwork-title]",
+                    )?.textContent;
+
+                    let dissolve: ReturnType<typeof createDissolve> = null;
+                    let running = false;
+
+                    const announce = (showSketch: boolean) => {
+                        toggle.setAttribute("aria-pressed", String(showSketch));
+                        if (label) {
+                            label.textContent = showSketch ? "Final" : "Sketch";
+                        }
+                        toggle.setAttribute(
+                            "aria-label",
+                            showSketch
+                                ? `Show the finished artwork${title ? ` of ${title}` : ""}`
+                                : `Show the pencil sketch${title ? ` of ${title}` : ""}`,
+                        );
+                    };
+
+                    toggle.addEventListener("click", async () => {
+                        if (running) return;
+
+                        const showSketch = card.dataset.revealed !== "true";
+                        const from = showSketch ? finalImage : sketchImage;
+                        const to = showSketch ? sketchImage : finalImage;
+
+                        if (!reduceMotion && canvas && from && to) {
+                            running = true;
+                            // A texture cannot be built from an image that is
+                            // still loading, and the sketch is lazy.
+                            await Promise.all([
+                                from.decode().catch(() => {}),
+                                to.decode().catch(() => {}),
+                            ]);
+
+                            if (!dissolve) {
+                                dissolve = createDissolve(canvas);
+                                // The dissolve makes the swap itself, so the
+                                // CSS crossfade must not replay underneath it.
+                                if (dissolve) card.dataset.instant = "true";
+                            }
+
+                            if (dissolve) {
+                                announce(showSketch);
+                                canvas.dataset.active = "true";
+                                dissolve.play(from, to, () => {
+                                    canvas.dataset.active = "false";
+                                    card.dataset.revealed = String(showSketch);
+                                    running = false;
+                                });
+                                return;
+                            }
+
+                            running = false;
+                        }
+
+                        card.dataset.revealed = String(showSketch);
+                        announce(showSketch);
+                    });
+                });
+        </script>
+    </body>
+</html>
+
+<style>
+    .artwork-final,
+    .artwork-sketch {
+        transition: opacity 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .artwork-sketch {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    [data-revealed="true"] .artwork-final {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    [data-revealed="true"] .artwork-sketch {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* The dissolve canvas sits over both drawings and only shows while the
+       shader runs. */
+    .artwork-canvas {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .artwork-canvas[data-active="true"] {
+        visibility: visible;
+    }
+
+    /* Once the shader owns the swap, the crossfade must not replay under the
+       canvas when it hides. */
+    [data-instant="true"] .artwork-final,
+    [data-instant="true"] .artwork-sketch {
+        transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .artwork-final,
+        .artwork-sketch {
+            transition: none;
+        }
+    }
+</style>
