@@ -40,7 +40,7 @@ All commands are run from the root of the project, from a terminal:
 
 ## 🔍 Search indexing
 
-Live at <https://zakymubarok.vercel.app>. Deploys run automatically on every push
+Live at <https://zakym.vercel.app>. Deploys run automatically on every push
 to `main`.
 
 `src/site.ts` is the only place the origin is defined; canonical URLs, Open
