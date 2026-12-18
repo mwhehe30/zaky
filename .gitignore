@@ -17,6 +17,9 @@ pnpm-debug.log*
 .env
 .env.production
 
+# Search Console verification files (keep verification tokens out of Git)
+/public/google*.html
+
 # macOS-specific files
 .DS_Store
 

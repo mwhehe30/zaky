@@ -40,7 +40,7 @@ All commands are run from the root of the project, from a terminal:
 
 ## 🔍 Search indexing
 
-Live at <https://zakym.vercel.app>. Deploys run automatically on every push
+Live at <https://zakymubarok.vercel.app>. Deploys run automatically on every push
 to `main`.
 
 `src/site.ts` is the only place the origin is defined; canonical URLs, Open
@@ -53,7 +53,7 @@ the URL-prefix method. Either:
   redeploy, or
 - **HTML file:** drop the downloaded `google<token>.html` into `public/`.
 
-Then submit `sitemap-index.xml` in Search Console.
+Then submit `https://zakymubarok.vercel.app/sitemap.xml` in Search Console.
 
 ## 👀 Want to learn more?
 

@@ -31,10 +31,10 @@ const {
 const site = Astro.site ?? new URL(configuredSite);
 const siteUrl = site.href.replace(/\/$/, "");
 
-// Search Console verification for a *.vercel.app domain, where there are no DNS
-// records to add. Set PUBLIC_GOOGLE_SITE_VERIFICATION to the content token from
-// Search Console's "HTML tag" method. Empty means no meta tag is rendered.
-const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+// Search Console HTML-tag token already used by the zaky2 portfolio.
+const googleVerification =
+    import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+    "i8pAmi_T70jk0fnyDBlK3mV_IZJZNR-IV38QfwuEd6Q";
 
 // Astro writes /about as a directory, and the sitemap lists /about/, so the
 // canonical follows the same shape.
@@ -119,6 +119,7 @@ const graph = [
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content="Zaky Mubarok" />
+<meta name="googlebot" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large"} />
 {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
 <meta name="theme-color" content="#ffffff" />
 <meta name="color-scheme" content="light" />
@@ -132,16 +133,17 @@ const graph = [
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="Zaky Mubarok" />
+<meta property="og:locale" content="en_US" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
-<meta property="og:locale" content="en_US" />
 <meta property="og:image" content={shareImage} />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@bingungfweh" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={shareImage} />
