@@ -28,13 +28,13 @@
     /* H1 — hero. 40px di mobile, 64px di desktop. */
     --text-h1: clamp(2.5rem, 1.88rem + 2.65vw, 4rem);
     --text-h1--line-height: 1.05;
-    --text-h1--letter-spacing: -1.6px;
+    --text-h1--letter-spacing: -0.025em;
     --text-h1--font-weight: 400;
 
     /* H2 — 56px */
     --text-h2: 3.5rem;
-    --text-h2--line-height: 1.2;
-    --text-h2--letter-spacing: -1.6px;
+    --text-h2--line-height: 1.15;
+    --text-h2--letter-spacing: -0.028em;
     --text-h2--font-weight: 400;
 
     /* H3 — 40px */
@@ -112,6 +112,17 @@ body {
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
 }
 
 ::selection {
