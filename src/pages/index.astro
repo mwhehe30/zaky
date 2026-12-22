@@ -66,6 +66,46 @@ const categories = [
     { href: "/illustration", label: "Illustration" },
     { href: "/website", label: "Website" },
 ];
+const services = [
+    {
+        title: "Illustration",
+        href: "/illustration",
+        subject: "Illustration%20commission",
+        cta: "Start an illustration brief",
+        text: "Character work that starts in pencil. You see the rough before any colour goes down.",
+    },
+    {
+        title: "Website",
+        href: "/website",
+        subject: "Website%20project",
+        cta: "Start a website brief",
+        text: "Built end to end, from the layout to the server.",
+    },
+];
+
+const awards = [
+    {
+        year: "2026",
+        name: "1st place, LKS Kota Banjar",
+        field: "Web technologies",
+        href: "/credentials/lks-kota-banjar.pdf",
+    },
+    {
+        year: "2025",
+        name: "Top 10 finalist, Web in Action",
+        field: "UPN Veteran Jakarta",
+        href: "/credentials/web-in-action-2025-finalist.pdf",
+    },
+    {
+        year: "2026",
+        name: "Coding Camp 2026, distinction",
+        field: "Full-stack web",
+        href: "/credentials/coding-camp-2026-certificate.pdf",
+    },
+];
+
+const focus =
+    "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
 ---
 
 <html lang="en">
@@ -164,95 +204,86 @@ const categories = [
                 </div>
             </section>
 
-            <section class="mt-24 md:mt-32">
-                <div class="grid grid-cols-4 gap-x-8 gap-y-6 md:grid-cols-12">
-                    <div class="col-span-4 font-gs md:col-span-9 md:col-start-3">
-                        <p class="text-h4">
-                            I'm Zaky, based in Banjar, West Java. I've been
-                            drawing since childhood and building websites since
-                            2024.
-                        </p>
-
-                        <ul class="mt-10 border-t border-line font-gs text-meta">
-                            <li class="border-b border-line">
+            <section class="mt-32 md:mt-48" aria-labelledby="services-title">
+                <h2 id="services-title" class="max-w-3xl text-h3 md:text-h2">
+                    Two crafts, one pair of hands.
+                </h2>
+                <div class="mt-12 border-t border-ink">
+                    {services.map((s) => (
+                        <article class="grid grid-cols-4 gap-x-8 gap-y-8 border-b border-line py-12 md:grid-cols-12">
+                            <h3 class="col-span-4 text-h3">{s.title}</h3>
+                            <div class="col-span-4 md:col-span-8">
+                                <p class="font-gs text-lead text-ink-soft">
+                                    {s.text}
+                                </p>
                                 <a
-                                    href="/credentials/lks-kota-banjar.pdf"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="group flex items-baseline justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                    href={`mailto:${email}?subject=${s.subject}`}
+                                    class={`mt-8 inline-flex items-center font-medium gap-2 rounded-full bg-ink px-6 py-3 font-gs text-meta text-white-1 transition-colors hover:bg-yellow-1 ${focus}`}
                                 >
-                                    <span class="link-underline text-ink">
-                                        1st place, LKS Kota Banjar — web
-                                        technologies
-                                    </span>
-                                    <span class="tabular-nums text-ink-soft">
-                                        2026
-                                    </span>
+                                    {s.cta}{" "}
+                                    <ArrowUpRight
+                                        size={16}
+                                        aria-hidden="true"
+                                    />
                                 </a>
-                            </li>
-                            <li class="border-b border-line">
-                                <a
-                                    href="/credentials/web-in-action-2025-finalist.pdf"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="group flex items-baseline justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                                >
-                                    <span class="link-underline text-ink">
-                                        Top 10 finalist, Web in Action — UPN
-                                        Veteran Jakarta
-                                    </span>
-                                    <span class="tabular-nums text-ink-soft">
-                                        2025
-                                    </span>
-                                </a>
-                            </li>
-                            <li class="border-b border-line">
-                                <a
-                                    href="/credentials/coding-camp-2026-certificate.pdf"
-                                    target="_blank"
-                                    rel="noopener"
-                                    class="group flex items-baseline justify-between gap-4 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                                >
-                                    <span class="link-underline text-ink">
-                                        Coding Camp 2026 — full-stack web,
-                                        distinction
-                                    </span>
-                                    <span class="tabular-nums text-ink-soft">
-                                        2026
-                                    </span>
-                                </a>
-                            </li>
-                        </ul>
-
-                        <p class="mt-4 font-gs text-meta text-ink-soft">
-                            The full list of certificates sits on the{" "}
-                            <a
-                                href="/about#credentials"
-                                class="link-underline text-ink"
-                            >
-                                about page
-                            </a>
-                            .
-                        </p>
-
-                        <a
-                            href="/about"
-                            class="group mt-6 inline-flex items-center gap-1.5 text-meta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-                        >
-                            <span class="link-underline">More about me</span>
-                            <span
-                                aria-hidden="true"
-                                class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            >
-                                <ArrowUpRight
-                                    class="block"
-                                    size={16}
-                                    stroke-width={1.75}
-                                />
-                            </span>
-                        </a>
-                    </div>
+                            </div>
+                        </article>
+                    ))}
                 </div>
+            </section>
+
+            <section
+                class="mt-32 bg-paper px-6 py-16 md:mt-48 md:px-16 md:py-24"
+                aria-labelledby="about-title"
+            >
+                <h2 id="about-title" class="label text-ink-soft">
+                    About
+                </h2>
+                <p class="mt-8 max-w-5xl text-h3 md:text-h2">
+                    I’m Zaky, based in Banjar, West Java. I’ve been drawing
+                    since childhood and building websites since 2024.
+                </p>
+                <a
+                    href="/about"
+                    class={`link-underline mt-10 inline-block font-gs text-body ${focus}`}
+                >
+                    More about me
+                </a>
+            </section>
+
+            <section class="mt-32 md:mt-48" aria-labelledby="awards-title">
+                <h2 id="awards-title" class="text-h3 md:text-h2">
+                    Recognition
+                </h2>
+                <ul class="mt-10 border-t border-ink">
+                    {awards.map((a) => (
+                        <li class="border-b border-line">
+                            <a
+                                href={a.href}
+                                target="_blank"
+                                rel="noopener"
+                                class={`group grid grid-cols-[4rem_1fr_auto] items-center gap-4 py-8 transition-colors hover:bg-ink hover:px-6 hover:text-white-1 md:grid-cols-[8rem_1fr_1fr_auto] ${focus}`}
+                            >
+                                <span class="font-gs text-meta tabular-nums">
+                                    {a.year}
+                                </span>
+                                <span class="text-lead md:text-h4">
+                                    {a.name}
+                                </span>
+                                <span class="hidden font-gs text-meta md:block">
+                                    {a.field}
+                                </span>
+                                <ArrowUpRight size={20} aria-hidden="true" />
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <a
+                    href="/about#credentials"
+                    class={`link-underline mt-6 inline-block font-gs text-meta ${focus}`}
+                >
+                    All certificates
+                </a>
             </section>
 
             <Contact email={email} />

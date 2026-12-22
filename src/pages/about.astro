@@ -201,7 +201,7 @@ const aboutSchema = {
 
         <main class="mt-20">
             <!-- Same opening as the illustration and website pages. -->
-            <section
+            <!-- <section
                 class="grid grid-cols-4 gap-x-8 gap-y-8 md:grid-cols-12 md:items-end"
                 aria-labelledby="page-title"
             >
@@ -225,7 +225,7 @@ const aboutSchema = {
                         Available for work
                     </p>
                 </div>
-            </section>
+            </section> -->
 
             <!-- Portrait and the short version -->
             <section class="mt-16 grid grid-cols-4 gap-x-8 gap-y-10 md:mt-24 md:grid-cols-12">
@@ -260,28 +260,24 @@ const aboutSchema = {
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                        {
-                            workLinks.map((link) => (
-                                <a
-                                    href={link.href}
-                                    class="group inline-flex items-center gap-1.5 text-meta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                        {workLinks.map((link) => (
+                            <a
+                                href={link.href}
+                                class="group inline-flex items-center gap-1.5 text-meta focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                            >
+                                <span class="link-underline">{link.label}</span>
+                                <span
+                                    aria-hidden="true"
+                                    class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
                                 >
-                                    <span class="link-underline">
-                                        {link.label}
-                                    </span>
-                                    <span
-                                        aria-hidden="true"
-                                        class="text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-                                    >
-                                        <ArrowUpRight
-                                            class="block"
-                                            size={14}
-                                            stroke-width={1.75}
-                                        />
-                                    </span>
-                                </a>
-                            ))
-                        }
+                                    <ArrowUpRight
+                                        class="block"
+                                        size={14}
+                                        stroke-width={1.75}
+                                    />
+                                </span>
+                            </a>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -300,18 +296,16 @@ const aboutSchema = {
                     </h2>
 
                     <ol class="col-span-4 border-t border-line font-gs text-meta md:col-span-9">
-                        {
-                            path.map((step) => (
-                                <li class="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-line py-3 md:grid-cols-[6rem_1fr]">
-                                    <span class="tabular-nums text-ink-soft">
-                                        {step.year}
-                                    </span>
-                                    <span class="max-w-xl text-ink">
-                                        {step.text}
-                                    </span>
-                                </li>
-                            ))
-                        }
+                        {path.map((step) => (
+                            <li class="grid grid-cols-[3.5rem_1fr] gap-x-6 border-b border-line py-3 md:grid-cols-[6rem_1fr]">
+                                <span class="tabular-nums text-ink-soft">
+                                    {step.year}
+                                </span>
+                                <span class="max-w-xl text-ink">
+                                    {step.text}
+                                </span>
+                            </li>
+                        ))}
                     </ol>
                 </div>
             </section>
@@ -331,20 +325,18 @@ const aboutSchema = {
 
                     <div class="col-span-4 min-w-0 md:col-span-9">
                         <div class="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2">
-                            {
-                                process.map((lane) => (
-                                    <div>
-                                        <h3 class="font-gs text-meta font-medium text-ink">
-                                            {lane.title}
-                                        </h3>
-                                        <div class="mt-3 max-w-md space-y-3 font-gs text-body leading-relaxed text-ink">
-                                            {lane.steps.map((step) => (
-                                                <p>{step}</p>
-                                            ))}
-                                        </div>
+                            {process.map((lane) => (
+                                <div>
+                                    <h3 class="font-gs text-meta font-medium text-ink">
+                                        {lane.title}
+                                    </h3>
+                                    <div class="mt-3 max-w-md space-y-3 font-gs text-body leading-relaxed text-ink">
+                                        {lane.steps.map((step) => (
+                                            <p>{step}</p>
+                                        ))}
                                     </div>
-                                ))
-                            }
+                                </div>
+                            ))}
                         </div>
 
                         <p class="mt-10 max-w-xl font-gs text-meta text-ink-soft">
@@ -374,70 +366,69 @@ const aboutSchema = {
                         </p>
 
                         <div class="mt-8 space-y-10">
-                            {
-                                groups.map((group) => {
-                                    const list = (
-                                        <ul class="font-gs text-meta">
-                                            {group.items.map((item) => (
-                                                <li class="border-b border-line">
-                                                    <a
-                                                        href={item.href}
-                                                        target="_blank"
-                                                        rel="noopener"
-                                                        class="group grid grid-cols-1 gap-y-1 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-8"
-                                                    >
-                                                        <span class="min-w-0">
-                                                            <span class="link-underline text-ink">
-                                                                {item.title}
+                            {groups.map((group) => {
+                                const list = (
+                                    <ul class="font-gs text-meta">
+                                        {group.items.map((item) => (
+                                            <li class="border-b border-line">
+                                                <a
+                                                    href={item.href}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    class="group grid grid-cols-1 gap-y-1 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink md:grid-cols-[1fr_auto] md:items-baseline md:gap-x-8"
+                                                >
+                                                    <span class="min-w-0">
+                                                        <span class="link-underline text-ink">
+                                                            {item.title}
+                                                        </span>
+                                                        {item.detail && (
+                                                            <span class="mt-0.5 block text-micro leading-snug text-ink-soft">
+                                                                {item.detail}
                                                             </span>
-                                                            {item.detail && (
-                                                                <span class="mt-0.5 block text-micro leading-snug text-ink-soft">
-                                                                    {item.detail}
-                                                                </span>
-                                                            )}
-                                                        </span>
-                                                        <span class="tabular-nums text-ink-soft">
-                                                            {item.date}
-                                                        </span>
-                                                    </a>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    );
-
-                                    if (group.collapsed) {
-                                        return (
-                                            <details class="more">
-                                                <summary class="flex cursor-pointer items-baseline justify-between gap-4 border-y border-line py-3 font-gs text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
-                                                    <span class="font-medium text-ink">
-                                                        {group.name}
+                                                        )}
                                                     </span>
-                                                    <span class="text-ink-soft">
-                                                        <span class="when-closed">
-                                                            Show {group.items.length}
-                                                        </span>
-                                                        <span class="when-open">
-                                                            Hide
-                                                        </span>
+                                                    <span class="tabular-nums text-ink-soft">
+                                                        {item.date}
                                                     </span>
-                                                </summary>
-                                                {list}
-                                            </details>
-                                        );
-                                    }
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                );
 
+                                if (group.collapsed) {
                                     return (
-                                        <div>
-                                            <h3 class="mb-3 font-gs text-meta font-medium text-ink">
-                                                {group.name}
-                                            </h3>
-                                            <div class="border-t border-line">
-                                                {list}
-                                            </div>
-                                        </div>
+                                        <details class="more">
+                                            <summary class="flex cursor-pointer items-baseline justify-between gap-4 border-y border-line py-3 font-gs text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+                                                <span class="font-medium text-ink">
+                                                    {group.name}
+                                                </span>
+                                                <span class="text-ink-soft">
+                                                    <span class="when-closed">
+                                                        Show{" "}
+                                                        {group.items.length}
+                                                    </span>
+                                                    <span class="when-open">
+                                                        Hide
+                                                    </span>
+                                                </span>
+                                            </summary>
+                                            {list}
+                                        </details>
                                     );
-                                })
-                            }
+                                }
+
+                                return (
+                                    <div>
+                                        <h3 class="mb-3 font-gs text-meta font-medium text-ink">
+                                            {group.name}
+                                        </h3>
+                                        <div class="border-t border-line">
+                                            {list}
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
